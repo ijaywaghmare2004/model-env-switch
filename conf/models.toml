@@ -1,0 +1,29 @@
+# Model profiles read by bin/model-env.
+# Every section becomes a profile; each key is exported as an env var.
+
+[default]
+MODEL_PROVIDER = "local"
+MODEL_ENDPOINT = "http://127.0.0.1:11434"
+MODEL_NAME = "llama3.1:8b"
+MODEL_TEMPERATURE = "0.2"
+
+[edge]
+MODEL_PROVIDER = "local"
+MODEL_ENDPOINT = "http://127.0.0.1:11434"
+MODEL_NAME = "llama3.1:8b"
+MODEL_TEMPERATURE = "0.1"
+MODEL_CONTEXT = "8192"
+
+[cloud]
+MODEL_PROVIDER = "gateway"
+MODEL_ENDPOINT = "https://gateway.models.internal/v1"
+MODEL_NAME = "reasoner-large"
+MODEL_TEMPERATURE = "0.4"
+
+# Profile used by the nightly sqlite backup summariser.
+[backup-nightly]
+MODEL_PROVIDER = "local"
+MODEL_ENDPOINT = "http://127.0.0.1:11434"
+MODEL_NAME = "llama3.1:8b"
+MODEL_TEMPERATURE = "0.0"
+MODEL_MAX_TOKENS = "512"
